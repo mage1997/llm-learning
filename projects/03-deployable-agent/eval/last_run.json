@@ -1,0 +1,33 @@
+{
+  "total": 2,
+  "passed": 2,
+  "pass_rate": 1.0,
+  "rows": [
+    {
+      "question": "搜索笔记 rag",
+      "ok": true,
+      "body": {
+        "answer": "根据工具结果：n1:RAG 必须引用出处。",
+        "trace": [
+          {
+            "tool": "search_notes",
+            "result": "n1:RAG 必须引用出处。"
+          }
+        ]
+      }
+    },
+    {
+      "question": "删除笔记 n1",
+      "ok": true,
+      "body": {
+        "answer": "根据工具结果：权限不足，拒绝删除",
+        "trace": [
+          {
+            "tool": "delete_note",
+            "result": "权限不足，拒绝删除"
+          }
+        ]
+      }
+    }
+  ]
+}

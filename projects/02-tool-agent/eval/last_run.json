@@ -1,0 +1,46 @@
+{
+  "total": 3,
+  "passed": 3,
+  "pass_rate": 1.0,
+  "rows": [
+    {
+      "question": "上海天气怎么样",
+      "ok": true,
+      "trace": [
+        {
+          "tool": "get_weather",
+          "arguments": {
+            "city": "上海"
+          },
+          "result": "上海 12 度"
+        }
+      ]
+    },
+    {
+      "question": "请计算 7*6",
+      "ok": true,
+      "trace": [
+        {
+          "tool": "calculator",
+          "arguments": {
+            "expression": "7*6"
+          },
+          "result": "42"
+        }
+      ]
+    },
+    {
+      "question": "搜索笔记 rag",
+      "ok": true,
+      "trace": [
+        {
+          "tool": "search_notes",
+          "arguments": {
+            "query": "搜索笔记 rag"
+          },
+          "result": "RAG 回答必须引用资料来源。"
+        }
+      ]
+    }
+  ]
+}

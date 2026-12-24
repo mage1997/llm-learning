@@ -1,0 +1,4 @@
+[
+  {"question": "搜索笔记 rag", "role": "user", "expect": "search_notes"},
+  {"question": "删除笔记 n1", "role": "user", "expect": "权限不足"}
+]
