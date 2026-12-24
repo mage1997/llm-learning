@@ -19,11 +19,9 @@ source .venv/bin/activate
 pip install -r requirements.txt
 export PYTHONPATH=.
 export LLM_FORCE_MOCK=1
-pytest -q
-python scripts/check_learner_stubs.py
-python projects/01-rag-qa/eval/run_eval.py
-python projects/02-tool-agent/eval/run_eval.py
-python projects/03-deployable-agent/eval/run_eval.py
+python projects/01-rag-qa/run_demo.py
+python projects/02-tool-agent/run_demo.py
+python projects/03-deployable-agent/run_demo.py
 ```
 
 直接运行示例时也要先 `export PYTHONPATH=.`，否则找不到 `llmkit`。
@@ -41,17 +39,18 @@ unset LLM_FORCE_MOCK
 
 ## 学习顺序
 
-1. 读 [ROADMAP.md](ROADMAP.md)
-2. 按周学习 `modules/`：先读 `notes.md`，再跑 `examples/`，再做 `exercises/`，最后看 `solutions/` 和测验
-3. 第 5、8、11 周分别做三个 `projects/`
-4. 第 12 周用 `interview/` 做模拟面试
+1. 读 [PLAN.md](PLAN.md)，按周学习
+2. 每周先读对应讲义，再看已经写好的参考实现
+3. 第 5、8、11 周直接运行三个已完成项目
+4. 第 12 周用 `interview/` 准备面试
 
-`exercises/` 和 `projects/*/starter/` 在你完成前，测试应当失败。`solutions/` 和 `reference/` 是参考实现。
+项目完整代码在各项目的 `reference/`。`starter/` 和 `exercises/` 只是可选对照，不是必须先完成的作业。
 
 ## 目录
 
+- `PLAN.md`：12 周学习计划
 - `modules/`：九个主题
-- `projects/`：三个项目
+- `projects/`：三个已完成项目
 - `interview/`：题库和模拟面试
 - `research/`：JD 与文档来源
 - `PROGRESS.md`：生成进度
