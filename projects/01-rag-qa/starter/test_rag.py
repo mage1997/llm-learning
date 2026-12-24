@@ -8,9 +8,9 @@ def load():
     spec.loader.exec_module(mod)
     return mod
 
-def test_answer_cites_leave_doc(monkeypatch):
+def test_answer_cites_telemetry_doc(monkeypatch):
     monkeypatch.setenv("LLM_FORCE_MOCK", "1")
     rag = load()
-    result = rag.answer("年假要提前几天申请")
+    result = rag.answer("遥测入库前要核对什么")
     assert result["refused"] is False
-    assert "leave" in result["citations"]
+    assert "telemetry" in result["citations"]

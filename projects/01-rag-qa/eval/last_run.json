@@ -6,31 +6,31 @@
   "refusal_accuracy": 1.0,
   "rows": [
     {
-      "question": "年假要提前几天申请",
+      "question": "遥测入库前要核对什么",
       "ok": true,
       "result": {
-        "answer": "根据资料：[leave] 年假申请要提前三个工作日。紧急情况需主管书面同意。",
+        "answer": "根据资料：[telemetry] 遥测入库前必须核对卫星编号和帧计数。帧计数不连续时标记异常，不得直接入库。",
         "citations": [
-          "leave"
+          "telemetry"
         ],
         "refused": false,
         "mocked": true
       }
     },
     {
-      "question": "报销发票最晚哪天交",
+      "question": "地面测试开始前要确认什么",
       "ok": true,
       "result": {
-        "answer": "根据资料：[expense] 报销需要在每月 5 日前提交发票。逾期发票进入下月流程。",
+        "answer": "根据资料：[ground-test] 地面测试开始前，操作员需确认供电状态为额定电压。电压异常时停止测试并记录。",
         "citations": [
-          "expense"
+          "ground-test"
         ],
         "refused": false,
         "mocked": true
       }
     },
     {
-      "question": "公司班车几点出发",
+      "question": "今晚发射窗口是几点",
       "ok": true,
       "result": {
         "answer": "资料中没有找到答案。",

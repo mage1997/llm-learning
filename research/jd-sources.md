@@ -21,3 +21,5 @@
 | 15 | IBS Software AI Engineer | 2026-12-21 | https://builtin.com/job/ai-engineer/13808797 |
 
 技能统计见 ROADMAP.md。统计按上述 15 条 JD 的公开描述人工归类，不是自动爬虫全量结果。
+
+目标市场已改为北京商业航天。专项岗位见 [beijing-commercial-space-jds.md](beijing-commercial-space-jds.md)。上面 15 条保留为通用应用岗基线。

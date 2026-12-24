@@ -11,13 +11,13 @@ def load():
 def test_answer_cites_leave_doc(monkeypatch):
     monkeypatch.setenv("LLM_FORCE_MOCK", "1")
     rag = load()
-    result = rag.answer("年假要提前几天申请")
+    result = rag.answer("遥测入库前要核对什么")
     assert result["refused"] is False
-    assert "leave" in result["citations"]
-    assert "资料" in result["answer"] or "年假" in result["answer"]
+    assert "telemetry" in result["citations"]
+    assert "资料" in result["answer"] or "遥测" in result["answer"]
 
 def test_refuse_unknown_question(monkeypatch):
     monkeypatch.setenv("LLM_FORCE_MOCK", "1")
     rag = load()
-    result = rag.answer("公司班车几点出发")
+    result = rag.answer("今晚发射窗口是几点")
     assert result["refused"] is True
