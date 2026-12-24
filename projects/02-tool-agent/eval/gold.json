@@ -1,0 +1,5 @@
+[
+  {"question": "上海天气怎么样", "expect_tool": "get_weather"},
+  {"question": "请计算 7*6", "expect_tool": "calculator"},
+  {"question": "搜索笔记 rag", "expect_tool": "search_notes"}
+]

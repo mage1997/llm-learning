@@ -1,0 +1,5 @@
+[
+  {"question": "年假要提前几天申请", "expected_doc_id": "leave", "should_refuse": false},
+  {"question": "报销发票最晚哪天交", "expected_doc_id": "expense", "should_refuse": false},
+  {"question": "公司班车几点出发", "expected_doc_id": null, "should_refuse": true}
+]

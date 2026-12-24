@@ -1,0 +1,42 @@
+{
+  "total": 3,
+  "retrieval_hit": 2,
+  "retrieval_hit_rate": 1.0,
+  "refusal_correct": 1,
+  "refusal_accuracy": 1.0,
+  "rows": [
+    {
+      "question": "年假要提前几天申请",
+      "ok": true,
+      "result": {
+        "answer": "根据资料：[leave] 年假申请要提前三个工作日。紧急情况需主管书面同意。",
+        "citations": [
+          "leave"
+        ],
+        "refused": false,
+        "mocked": true
+      }
+    },
+    {
+      "question": "报销发票最晚哪天交",
+      "ok": true,
+      "result": {
+        "answer": "根据资料：[expense] 报销需要在每月 5 日前提交发票。逾期发票进入下月流程。",
+        "citations": [
+          "expense"
+        ],
+        "refused": false,
+        "mocked": true
+      }
+    },
+    {
+      "question": "公司班车几点出发",
+      "ok": true,
+      "result": {
+        "answer": "资料中没有找到答案。",
+        "citations": [],
+        "refused": true
+      }
+    }
+  ]
+}

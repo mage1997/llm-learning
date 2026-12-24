@@ -1,37 +1,58 @@
-# 大模型与 Agent 学习库
+# 大模型应用 / Agent 开发学习仓库
 
-这个仓库用来整理学习大模型应用和 Agent 开发的路线、笔记、实验和项目记录。目标岗位是：**能把大模型做成可靠产品功能的应用工程师 / Agent 工程师**，重点是调用模型、检索、工具、评测和上线，不是从零训练基础模型。
+面向准备面试、并希望入职后能独立交付的学习者。默认按每天 2 到 3 小时、12 周安排。
 
-## 从这里开始
+## 假设
 
-1. 读 [从今天开始](docs/从今天开始.md)，做一次能力自评，确定从哪一模块起步。
-2. 读 [学习路线](docs/学习路线.md)，看清阶段顺序和每阶段要交出的东西。
-3. 用 [进度表](progress.md) 勾选完成项。
-4. 每学完一块，按 [笔记规范](notes/README.md) 写笔记或实验记录。
+下面这些信息你没有提供，仓库按默认值处理：
+
+- 目标城市：上海。路线同时覆盖国内互联网公司和同类应用岗的通用要求。
+- 公司类型：互联网公司、ToB 软件公司和业务团队里的大模型应用 / Agent 开发岗。
+- 模型 API：OpenAI 兼容的 Chat Completions 接口。默认 `OPENAI_BASE_URL=https://api.openai.com/v1`，默认模型名 `gpt-4.1-mini`。这个模型名是占位，未验证你的账号是否可用。
+- 没有 `OPENAI_API_KEY` 时，全部示例和测试走 mock。
+- 你已有 Python、软件设计和需求文档经验，因此工程基础不再单独占一周，但项目里仍要求测试、接口和权限。
+
+## 环境搭建
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+export PYTHONPATH=.
+export LLM_FORCE_MOCK=1
+pytest -q
+python scripts/check_learner_stubs.py
+python projects/01-rag-qa/eval/run_eval.py
+python projects/02-tool-agent/eval/run_eval.py
+python projects/03-deployable-agent/eval/run_eval.py
+```
+
+直接运行示例时也要先 `export PYTHONPATH=.`，否则找不到 `llmkit`。
+
+有真实密钥时：
+
+```bash
+export OPENAI_API_KEY=你的密钥
+export OPENAI_BASE_URL=你的兼容接口
+export LLM_MODEL=你的模型名
+unset LLM_FORCE_MOCK
+```
+
+不要把密钥写进代码或提交到 Git。
+
+## 学习顺序
+
+1. 读 [ROADMAP.md](ROADMAP.md)
+2. 按周学习 `modules/`：先读 `notes.md`，再跑 `examples/`，再做 `exercises/`，最后看 `solutions/` 和测验
+3. 第 5、8、11 周分别做三个 `projects/`
+4. 第 12 周用 `interview/` 做模拟面试
+
+`exercises/` 和 `projects/*/starter/` 在你完成前，测试应当失败。`solutions/` 和 `reference/` 是参考实现。
 
 ## 目录
 
-| 路径 | 用途 |
-| --- | --- |
-| [docs/从今天开始.md](docs/从今天开始.md) | 自评、起步动作、学习方法 |
-| [docs/学习路线.md](docs/学习路线.md) | 阶段顺序、完成标准、先学什么后学什么 |
-| [docs/能力地图.md](docs/能力地图.md) | 岗位需要的能力，以及哪些可以后置 |
-| [docs/modules/](docs/modules/) | 八个学习模块：目标、要点、练习、完成标准 |
-| [resources.md](resources.md) | 优先阅读的官方文档和文章 |
-| [progress.md](progress.md) | 学习进度勾选 |
-| [notes/](notes/) | 你的笔记、实验和复盘 |
-
-## 学习原则
-
-- **先做再记。** 每个模块至少完成一次可运行的练习，再写笔记。
-- **先单 Agent，后多 Agent。** 先把一次模型调用、结构化输出、工具循环做稳。
-- **评测和功能一起做。** 没有固定样例集，就无法判断改提示词或换模型是变好还是变差。
-- **框架放在原理之后。** 先手写一次工具调用循环，再学 Agents SDK、LangGraph 这类封装。
-- **训练和微调后置。** 提示词、检索、工具解决不了时，再进入微调。
-
-## 记录约定
-
-- 笔记文件名：`notes/YYYY-MM-DD-主题.md`
-- 实验记录：`notes/experiments/YYYY-MM-DD-主题.md`
-- 项目复盘：`notes/projects/项目名.md`
-- 密钥、真实用户数据和未脱敏日志不要写进仓库。
+- `modules/`：九个主题
+- `projects/`：三个项目
+- `interview/`：题库和模拟面试
+- `research/`：JD 与文档来源
+- `PROGRESS.md`：生成进度
